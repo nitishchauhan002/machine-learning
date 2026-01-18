@@ -1,0 +1,35 @@
+import pandas as pd
+data={
+    'name':['pavan','kapil','lalit','ishan','om'],
+    'age':[25,'none',44,23,'none'],
+    'salary':[50000,60000,70000,'none','none']
+}
+df = pd.DataFrame(data)
+print("original dataframe")
+print(df)
+print(df.isnull().sum())
+df_drop = df.dropna()
+print(df_drop)
+
+df['age'].fillna(df['age'].mean(),inplace=True)
+df['salary'].fillna(df['salary'].mean(),inplace=True)
+print(df)
+  
+  output
+  original dataframe
+    name   age salary
+0  pavan    25  50000
+1  kapil  none  60000
+2  lalit    44  70000
+3  ishan    23   none
+4     om  none   none
+name      0
+age       0
+salary    0
+dtype: int64
+    name   age salary
+0  pavan    25  50000
+1  kapil  none  60000
+2  lalit    44  70000
+3  ishan    23   none
+4     om  none   none
